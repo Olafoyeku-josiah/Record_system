@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Welcome {{ student.full_name }}</h3>
+<p>your details are as follows:</p>
+<p>AGE: {{ student.age}}</p>
+<p>GRADE: {{ student.grade}}</p>
+<p>USERNAME: {{ student.user.username}}</p>
+<form action="{{ url_for('student_log_out') }}" method="get">
+    <button type="submit">Logout</button>
+</form>
+<p> Reenter grade into field below for suggestions</p>
+<input type="text" name="grade"><br>
+<a href="{{ url_for('library') }}"><button>Student List</button></a>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html'%}
+
+{% block content%}
+<h1>Welcome, {{ student.full_name }}!</h1>
+<h3>Available Courses</h3>
+
+<ul>
+{% for course in courses %}
+    <li>
+        <strong>{{ course.title }}</strong><br>
+        {{ course.description }}<br>
+        <a href="{{ url_for('static', filename=course.pdf_path) }}" target="_blank">📖 View PDF</a>
+    </li>
+{% endfor %}
+</ul>
+{% endblock%}
